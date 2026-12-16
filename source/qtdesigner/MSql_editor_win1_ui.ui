@@ -653,6 +653,20 @@
      <item row="0" column="0">
       <layout class="QHBoxLayout" name="horizontalLayout_3">
        <item>
+        <widget class="QPushButton" name="d_load_ddl">
+         <property name="toolTip">
+          <string>Load DDL</string>
+         </property>
+         <property name="text">
+          <string/>
+         </property>
+         <property name="icon">
+          <iconset resource="resource.qrc">
+           <normaloff>:/icons/icons/code.png</normaloff>:/icons/icons/code.png</iconset>
+         </property>
+        </widget>
+       </item>
+       <item>
         <widget class="QLabel" name="label">
          <property name="text">
           <string>Like</string>
@@ -893,7 +907,7 @@
     <string>Make table editable</string>
    </property>
    <property name="shortcut">
-    <string>F10</string>
+    <string>F9</string>
    </property>
   </action>
   <action name="actionSave_modified_data">
@@ -1390,9 +1404,6 @@
    <property name="text">
     <string>Explain plan</string>
    </property>
-   <property name="shortcut">
-    <string>F9</string>
-   </property>
   </action>
   <action name="actionTabbed">
    <property name="icon">
@@ -1468,10 +1479,7 @@
     <string>Execute current</string>
    </property>
    <property name="shortcut">
-    <string>Ctrl+Return</string>
-   </property>
-   <property name="shortcutContext">
-    <enum>Qt::WidgetShortcut</enum>
+    <string extracomment="ATTENZIONE! A programma in fase di init dell'oggetto MSql_win1_class viene impostato anche il shortcut del CTRL+INVIO">F10</string>
    </property>
   </action>
   <action name="actionLine_cut">
@@ -2136,12 +2144,28 @@
    <slot>slot_file_system_refresh()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>84</x>
+     <x>263</x>
      <y>110</y>
     </hint>
     <hint type="destinationlabel">
      <x>264</x>
      <y>118</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>d_load_ddl</sender>
+   <signal>clicked()</signal>
+   <receiver>MSql_win1</receiver>
+   <slot>slot_popup_menu_load_ddl()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>1007</x>
+     <y>361</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>988</x>
+     <y>338</y>
     </hint>
    </hints>
   </connection>
@@ -2156,5 +2180,6 @@
   <slot>slot_select_schema()</slot>
   <slot>slot_file_system_double_click()</slot>
   <slot>slot_file_system_refresh()</slot>
+  <slot>slot_popup_menu_load_ddl()</slot>
  </slots>
 </ui>

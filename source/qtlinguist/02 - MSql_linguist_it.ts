@@ -188,7 +188,7 @@
         <translation>&amp;Importa-Esporta</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="1631"/>
+        <location filename="../MSql_editor.py" line="1635"/>
         <location filename="../qtdesigner/MSql_editor_win1_ui.ui" line="0"/>
         <location filename="../qtdesigner/MSql_editor_win1_ui.ui" line="0"/>
         <source>Objects Navigator</source>
@@ -214,6 +214,11 @@
         <location filename="../qtdesigner/MSql_editor_win1_ui.ui" line="0"/>
         <source>Object Viewer</source>
         <translation>Visualizzatore oggetto</translation>
+    </message>
+    <message>
+        <location filename="../qtdesigner/MSql_editor_win1_ui.ui" line="0"/>
+        <source>Load DDL</source>
+        <translation></translation>
     </message>
     <message>
         <location filename="../qtdesigner/MSql_editor_win1_ui.ui" line="0"/>
@@ -270,8 +275,8 @@
         <translation>Avvia la ricerca (puoi usare anche le espressioni regolari)</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="553"/>
-        <location filename="../MSql_editor.py" line="544"/>
+        <location filename="../MSql_editor.py" line="555"/>
+        <location filename="../MSql_editor.py" line="546"/>
         <location filename="../qtdesigner/MSql_editor_win1_ui.ui" line="0"/>
         <source>Open</source>
         <translation>Apri</translation>
@@ -333,7 +338,7 @@
     </message>
     <message>
         <location filename="../qtdesigner/MSql_editor_win1_ui.ui" line="0"/>
-        <source>F10</source>
+        <source>F9</source>
         <translation></translation>
     </message>
     <message>
@@ -407,8 +412,8 @@
         <translation>Disponi le window affiancate</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="544"/>
-        <location filename="../MSql_editor.py" line="395"/>
+        <location filename="../MSql_editor.py" line="546"/>
+        <location filename="../MSql_editor.py" line="397"/>
         <location filename="../qtdesigner/MSql_editor_win1_ui.ui" line="0"/>
         <source>New</source>
         <translation>Nuovo</translation>
@@ -640,11 +645,6 @@
     </message>
     <message>
         <location filename="../qtdesigner/MSql_editor_win1_ui.ui" line="0"/>
-        <source>F9</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location filename="../qtdesigner/MSql_editor_win1_ui.ui" line="0"/>
         <source>Tabbed</source>
         <translation>Schede</translation>
     </message>
@@ -680,7 +680,8 @@
     </message>
     <message>
         <location filename="../qtdesigner/MSql_editor_win1_ui.ui" line="0"/>
-        <source>Ctrl+Return</source>
+        <source>F10</source>
+        <extracomment>ATTENZIONE! A programma in fase di init dell&apos;oggetto MSql_win1_class viene impostato anche il shortcut del CTRL+INVIO</extracomment>
         <translation></translation>
     </message>
     <message>
@@ -940,7 +941,7 @@
         <translation></translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="7254"/>
+        <location filename="../MSql_editor.py" line="7246"/>
         <location filename="../MSql_editor.py" line="240"/>
         <source>Last execution time:</source>
         <translation>Tempo ultima esecuzione:</translation>
@@ -951,321 +952,317 @@
         <translation>Connesso a:</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="7209"/>
+        <location filename="../MSql_editor.py" line="7201"/>
         <location filename="../MSql_editor.py" line="262"/>
         <source>Lines:</source>
         <translation>Righe:</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="7209"/>
+        <location filename="../MSql_editor.py" line="7201"/>
         <location filename="../MSql_editor.py" line="262"/>
         <source>Length:</source>
         <translation>Caratteri:</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="1090"/>
+        <location filename="../MSql_editor.py" line="1094"/>
         <location filename="../MSql_editor.py" line="276"/>
         <source>Editable table: Disabled</source>
         <translation>Risultato editabile: Disattivato</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="404"/>
+        <location filename="../MSql_editor.py" line="406"/>
         <source>The dictionary is more than</source>
         <translation>Il dizionario è più vecchio di</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="404"/>
+        <location filename="../MSql_editor.py" line="406"/>
         <source> days old!</source>
         <translation> giorni!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="404"/>
+        <location filename="../MSql_editor.py" line="406"/>
         <source>Remember to regenerate it!</source>
         <translation>Ricardati di rigenerarlo!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="404"/>
+        <location filename="../MSql_editor.py" line="406"/>
         <source>See the menu Tools/Autocomplete dictionary ;-)</source>
         <translation>Vai nella sezione Strumenti ed avvia il Dizionario di autocompletamento</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="420"/>
+        <location filename="../MSql_editor.py" line="422"/>
         <source>Found file</source>
         <translation>Trovato file</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="420"/>
+        <location filename="../MSql_editor.py" line="422"/>
         <source>from interrupted session! Do you want to restore it?</source>
         <translation>da sessione interrotta! Vuoi ripristinarlo?</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="567"/>
-        <location filename="../MSql_editor.py" line="544"/>
+        <location filename="../MSql_editor.py" line="569"/>
+        <location filename="../MSql_editor.py" line="546"/>
         <source>Open_db_obj</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="764"/>
+        <location filename="../MSql_editor.py" line="766"/>
         <source>There are 2 ways to switch to rectangular selection mode</source>
         <translation>Ci sono due strade per passare alla selezione rettangolare</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="764"/>
+        <location filename="../MSql_editor.py" line="766"/>
         <source>1. (Keyboard and mouse) Hold down ALT while left clicking, then dragging</source>
         <translation>1. (Tastiera e mouse) Premi il tasto ALT mentre tieni premuto il tasto sinistro del mouse e svolgi la selezione</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="764"/>
+        <location filename="../MSql_editor.py" line="766"/>
         <source>2. (Keyboard only) Hold down ALT+Shift while using the arrow keys</source>
         <translation>2 (Solo tastiera) Premi il tasto ALT+Maiuscolo e usa i tasti freccia</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="767"/>
+        <location filename="../MSql_editor.py" line="769"/>
         <source>To extract the primary key, position yourself on a table name and press CTRL+K. Otherwise, to join two tables, write the two tables separated by commas, select the text and press CTRL+K.</source>
         <translation>Per estrarre la chiave primaria, posizionati sul nome della tabella nell&apos;editor, premi la combinazione CTRL+K. Oppure, nel caso di due tabelle separata da virgola, selezionale e premi la combinazione CTRL+K.</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="770"/>
+        <location filename="../MSql_editor.py" line="772"/>
         <source>To search next = press F4</source>
         <translation>Per ricercare il prossimo = premi F4</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="772"/>
+        <location filename="../MSql_editor.py" line="774"/>
         <source>Click on the left margins of the editor and the bookmark will be highlighted with a green circle.</source>
         <translation>Cliccando sul margine di sinistra dell&apos;editor verrà inserito un pallino verde che indica l&apos;attivazione del segnalibro sulla riga.</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="774"/>
+        <location filename="../MSql_editor.py" line="776"/>
         <source>Click on the left margins of the editor, select a bookmark, and hold down the CTRL key.</source>
         <translation>Seleziona il pallino verde sul margine di sinistra che identifica il segnalibro che vuoi cancellare, tenendo premuto il tasto CTRL.</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="776"/>
+        <location filename="../MSql_editor.py" line="778"/>
         <source>With CTRL+B you can jump from one bookmark to another! When you reach the end, the search starts again from the beginning of the text.</source>
         <translation>Con la combinazione CTRL+B puoi passare da un segnalibro all&apos;altro. Arrivato alla, fine il programma ritorna automaticamente all&apos;inizio del testo.</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="881"/>
+        <location filename="../MSql_editor.py" line="888"/>
+        <location filename="../MSql_editor.py" line="883"/>
         <source>Script stopped for error!</source>
         <translation>Lo script si è interroto per un errore!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="884"/>
-        <source>Position yourself on the instruction you want to execute and press CTRL+Enter</source>
-        <translation>Posizionati sull&apos;istruzioni che vuoi eseguire e premi la combinazione CTRL+Invio</translation>
-    </message>
-    <message>
-        <location filename="../MSql_editor.py" line="889"/>
+        <location filename="../MSql_editor.py" line="893"/>
         <source>Error to analyze query!</source>
         <translation>Si è verificato un errore nell&apos;analizzare la query!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="898"/>
+        <location filename="../MSql_editor.py" line="902"/>
         <source>Position yourself in the text-editor on the object and press F12</source>
         <translation>Posizionati con il cursore sul nome di un oggetto dell&apos;editor e premi il tasto F12</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="901"/>
+        <location filename="../MSql_editor.py" line="905"/>
         <source>Position yourself in the text-editor on the table and press F11</source>
         <translation>Posizionati con il cursore sul nome di una tabella e premi il tasto F11 per eseguire la query</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="1012"/>
+        <location filename="../MSql_editor.py" line="1016"/>
         <source>Save Workspace</source>
         <translation>Salva spazio di lavoro</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="1046"/>
-        <location filename="../MSql_editor.py" line="1012"/>
+        <location filename="../MSql_editor.py" line="1050"/>
+        <location filename="../MSql_editor.py" line="1016"/>
         <source>Workspace file (*.mws)</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="1060"/>
-        <location filename="../MSql_editor.py" line="1027"/>
+        <location filename="../MSql_editor.py" line="1064"/>
+        <location filename="../MSql_editor.py" line="1031"/>
         <source>Workspace: </source>
         <translation>Spazio di lavoro: </translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="1030"/>
+        <location filename="../MSql_editor.py" line="1034"/>
         <source>Workspace saved!</source>
         <translation>Spazio di lavoro salvato!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="1039"/>
+        <location filename="../MSql_editor.py" line="1043"/>
         <source>Please close all the open editors before opening a workspace!</source>
         <translation>Devi chiudere tutti gli editor aperti prima di aprire un spazio di lavoro!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="1043"/>
+        <location filename="../MSql_editor.py" line="1047"/>
         <source>A workspace is already open!</source>
         <translation>Uno spazio di lavoro risulta già aperto!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="1046"/>
+        <location filename="../MSql_editor.py" line="1050"/>
         <source>Open Workspace</source>
         <translation>Apri spazio di lavoro</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="1086"/>
+        <location filename="../MSql_editor.py" line="1090"/>
         <source>Editable table: Enabled</source>
         <translation>Risultato editabile: Attivato</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="1116"/>
+        <location filename="../MSql_editor.py" line="1120"/>
         <source>Are you sure you want to clear your recent files history?</source>
         <translation>Sei sicuro di pulire la lista dei file recenti?</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="2343"/>
-        <location filename="../MSql_editor.py" line="1759"/>
-        <location filename="../MSql_editor.py" line="1553"/>
-        <location filename="../MSql_editor.py" line="1344"/>
+        <location filename="../MSql_editor.py" line="2347"/>
+        <location filename="../MSql_editor.py" line="1763"/>
+        <location filename="../MSql_editor.py" line="1557"/>
+        <location filename="../MSql_editor.py" line="1348"/>
         <source>Error:</source>
         <translation>Errore:</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="1351"/>
+        <location filename="../MSql_editor.py" line="1355"/>
         <source>MSql detected that the current session has an open transaction. Do you want to perform commit before closing the session?</source>
         <translation>Sono presenti dei dati non salvati per la sessione corrente! Vuoi eseguire la commit prima di chiudere la sessione?</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="1464"/>
-        <location filename="../MSql_editor.py" line="1459"/>
+        <location filename="../MSql_editor.py" line="1468"/>
+        <location filename="../MSql_editor.py" line="1463"/>
         <source>Error to oracle connection!</source>
         <translation>Errore di connessione a Oracle!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="1461"/>
+        <location filename="../MSql_editor.py" line="1465"/>
         <source>For via proxy connection remember to activate this using command</source>
         <translation>Ricordarsi che per una connessione via proxy è necessario fare abilitazione con il comando</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="1461"/>
+        <location filename="../MSql_editor.py" line="1465"/>
         <source>using user SYS!</source>
         <translation>usando utente SYS!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="1476"/>
+        <location filename="../MSql_editor.py" line="1480"/>
         <source>Connected to:</source>
         <translation>Connesso a:</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="1597"/>
+        <location filename="../MSql_editor.py" line="1601"/>
         <source>Error to oracle disconnection!</source>
         <translation>Errore di disconnessione da Oracle!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="1817"/>
+        <location filename="../MSql_editor.py" line="1821"/>
         <source>Error to create popupmenu!</source>
         <translation>Errore nella creazione del popup menu!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="2257"/>
-        <location filename="../MSql_editor.py" line="2232"/>
-        <location filename="../MSql_editor.py" line="2213"/>
+        <location filename="../MSql_editor.py" line="2261"/>
+        <location filename="../MSql_editor.py" line="2236"/>
+        <location filename="../MSql_editor.py" line="2217"/>
+        <location filename="../MSql_editor.py" line="2042"/>
         <location filename="../MSql_editor.py" line="2038"/>
-        <location filename="../MSql_editor.py" line="2034"/>
         <source>Invalid object!</source>
         <translation>Oggetto invalido!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="2052"/>
+        <location filename="../MSql_editor.py" line="2056"/>
         <source>Error to retrive metadata information!</source>
         <translation>Errore restituito durante la richiesta dei &quot;metadata information&quot;!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="2150"/>
+        <location filename="../MSql_editor.py" line="2154"/>
         <source>No valid object!</source>
         <translation>Oggetto non valido!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="2180"/>
+        <location filename="../MSql_editor.py" line="2184"/>
         <source>Open a editor!</source>
         <translation>Prima apri un editor!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="2229"/>
-        <location filename="../MSql_editor.py" line="2208"/>
-        <location filename="../MSql_editor.py" line="2200"/>
+        <location filename="../MSql_editor.py" line="2233"/>
+        <location filename="../MSql_editor.py" line="2212"/>
+        <location filename="../MSql_editor.py" line="2204"/>
         <source>Error to retrive referenced table name!</source>
         <translation>Errore nel recupero del nome della tabella referenziata!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="2248"/>
+        <location filename="../MSql_editor.py" line="2252"/>
         <source>Invalid field!</source>
         <translation>Campo non valido!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="2757"/>
+        <location filename="../MSql_editor.py" line="2761"/>
         <source>Error during decode object type!</source>
         <translation>Errore durante la decodifica del tipo di oggetto!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="2816"/>
+        <location filename="../MSql_editor.py" line="2820"/>
         <source>Not all the requested data has been entered!</source>
         <translation>Non tutti i dati richiesti sono stati inseriti!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="2926"/>
+        <location filename="../MSql_editor.py" line="2930"/>
         <source>Select a row!</source>
         <translation>Seleziona una riga!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="2992"/>
+        <location filename="../MSql_editor.py" line="2996"/>
         <source>For compare you must have two editor open or more!</source>
         <translation>Per eseguire il confronto è necessario avere almeno due editor aperti!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="3031"/>
+        <location filename="../MSql_editor.py" line="3035"/>
         <source>Editor Compare</source>
         <translation>Comparatore delle differenze</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="4847"/>
-        <location filename="../MSql_editor.py" line="4334"/>
-        <location filename="../MSql_editor.py" line="4256"/>
-        <location filename="../MSql_editor.py" line="4232"/>
-        <location filename="../MSql_editor.py" line="3112"/>
-        <location filename="../MSql_editor.py" line="3086"/>
-        <location filename="../MSql_editor.py" line="3070"/>
-        <location filename="../MSql_editor.py" line="3043"/>
+        <location filename="../MSql_editor.py" line="4822"/>
+        <location filename="../MSql_editor.py" line="4303"/>
+        <location filename="../MSql_editor.py" line="4225"/>
+        <location filename="../MSql_editor.py" line="4201"/>
+        <location filename="../MSql_editor.py" line="3116"/>
+        <location filename="../MSql_editor.py" line="3090"/>
+        <location filename="../MSql_editor.py" line="3074"/>
+        <location filename="../MSql_editor.py" line="3047"/>
         <source>No connection!</source>
         <translation>Nessuna connessione al database!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="6650"/>
+        <location filename="../MSql_editor.py" line="6642"/>
         <source>Select the text that includes the declaration of a PL-SQL function-procedure to obtain a comment reporting: Author, Creation date, Description and input-output parameters</source>
         <translation>Selezionare il testo che comprende la dichiarazione di una funzione-procedura PL-SQL per ottenere un commento riportante: Autore, Data creazione, Descrizione e parametri input-output</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="6754"/>
-        <location filename="../MSql_editor.py" line="6707"/>
+        <location filename="../MSql_editor.py" line="6746"/>
+        <location filename="../MSql_editor.py" line="6699"/>
         <source>No text selected!</source>
         <translation>Nessun testo selezionato!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="6710"/>
+        <location filename="../MSql_editor.py" line="6702"/>
         <source>Do you want to create a numbered list? (No=Normal list)</source>
         <translation>Vuoi creare una lista numerata? (No=Lista normale)</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="7217"/>
+        <location filename="../MSql_editor.py" line="7209"/>
         <source>Overwrite</source>
         <translation>Sovrascrittura</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="7219"/>
+        <location filename="../MSql_editor.py" line="7211"/>
         <source>Insert</source>
         <translation>Inserimento</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="7284"/>
+        <location filename="../MSql_editor.py" line="7276"/>
         <source>OPEN_FROM_SIM</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="7405"/>
+        <location filename="../MSql_editor.py" line="7397"/>
         <source>A new version of MSql Editor is aviable!
 Do you want to install it?</source>
         <translation>E&apos; disponibile una nuova versione di MSql!
@@ -1275,6 +1272,10 @@ Vuoi installarla?</translation>
         <location filename="../utilita_classi.py" line="93"/>
         <source>Double-click to select the font</source>
         <translation>Fare doppio click per selezionare il font</translation>
+    </message>
+    <message>
+        <source>Position yourself on the instruction you want to execute and press CTRL+Enter</source>
+        <translation type="vanished">Posizionati sull&apos;istruzioni che vuoi eseguire e premi la combinazione CTRL+Invio</translation>
     </message>
     <message>
         <source>Mini map</source>
@@ -1443,133 +1444,133 @@ Vuoi installarla?</translation>
         <translation>Sostituisci tutto</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="4055"/>
-        <location filename="../MSql_editor.py" line="4044"/>
+        <location filename="../MSql_editor.py" line="4024"/>
+        <location filename="../MSql_editor.py" line="4013"/>
         <source>Error blob fetching using the statement:</source>
         <translation>Errore nel recuperare il campo di tipo blob usanto l&apos;istruzione:</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="4064"/>
+        <location filename="../MSql_editor.py" line="4033"/>
         <source>You must select a blob cell!</source>
         <translation>Devi selezionare una cella con un dato di tipo blob!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="4076"/>
+        <location filename="../MSql_editor.py" line="4045"/>
         <source>Blob downloaded in Downloads directory of your PC!</source>
         <translation>Il blob è stato scaricato nella cartella Downloads del tuo PC!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="4079"/>
+        <location filename="../MSql_editor.py" line="4048"/>
         <source>Error downloading blob!</source>
         <translation>Errore durante il download del blob!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="4443"/>
+        <location filename="../MSql_editor.py" line="4412"/>
         <source>No PK found!</source>
         <translation>Non trovato la PK!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="4514"/>
+        <location filename="../MSql_editor.py" line="4483"/>
         <source>No FK found!</source>
         <translation>Non trovata la FK!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="4882"/>
+        <location filename="../MSql_editor.py" line="4857"/>
         <source>No instruction!</source>
         <translation>Nessuna istruzione!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="5076"/>
+        <location filename="../MSql_editor.py" line="5051"/>
         <source>No statement found!</source>
         <translation>Nessun blocco istruzioni trovato!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="5169"/>
+        <location filename="../MSql_editor.py" line="5144"/>
         <source>No script!</source>
         <translation>Nessuno script!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="5184"/>
+        <location filename="../MSql_editor.py" line="5159"/>
         <source>Are you sure to confirm this command?</source>
         <translation>Sei sicuro di confermare questo comando?</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="5478"/>
+        <location filename="../MSql_editor.py" line="5458"/>
         <source>Error to fetch data:</source>
         <translation>Errore nel recuperare i dati:</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="5730"/>
+        <location filename="../MSql_editor.py" line="5714"/>
         <source>The cursor is not positioned on a valid table!</source>
         <translation>Il cursore non è posizionato su un nome di tabella!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="6016"/>
-        <location filename="../MSql_editor.py" line="5947"/>
-        <location filename="../MSql_editor.py" line="5841"/>
-        <location filename="../MSql_editor.py" line="5781"/>
+        <location filename="../MSql_editor.py" line="6004"/>
+        <location filename="../MSql_editor.py" line="5935"/>
+        <location filename="../MSql_editor.py" line="5825"/>
+        <location filename="../MSql_editor.py" line="5765"/>
         <source>No data to export!</source>
         <translation>Nessun dato da esportare!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="6066"/>
-        <location filename="../MSql_editor.py" line="6001"/>
-        <location filename="../MSql_editor.py" line="5932"/>
-        <location filename="../MSql_editor.py" line="5827"/>
+        <location filename="../MSql_editor.py" line="6054"/>
+        <location filename="../MSql_editor.py" line="5989"/>
+        <location filename="../MSql_editor.py" line="5920"/>
+        <location filename="../MSql_editor.py" line="5811"/>
         <source>Error in file creation!</source>
         <translation>Errore durante la creazione del file!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="6063"/>
+        <location filename="../MSql_editor.py" line="6051"/>
         <source>Error to open folder!</source>
         <translation>Errore nell&apos;aprire la cartella!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="6116"/>
+        <location filename="../MSql_editor.py" line="6104"/>
         <source>The document</source>
         <translation>Il documento</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="6116"/>
+        <location filename="../MSql_editor.py" line="6104"/>
         <source>was modified.</source>
         <translation>è stato modificato.</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="6116"/>
+        <location filename="../MSql_editor.py" line="6104"/>
         <source>Do you want to save changes?</source>
         <translation>Vuoi salvare le modifiche?</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="6416"/>
-        <location filename="../MSql_editor.py" line="6387"/>
-        <location filename="../MSql_editor.py" line="6356"/>
+        <location filename="../MSql_editor.py" line="6408"/>
+        <location filename="../MSql_editor.py" line="6379"/>
+        <location filename="../MSql_editor.py" line="6348"/>
         <source>Passed the end of file!</source>
         <translation>Arrivati alla fine del file!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="6416"/>
-        <location filename="../MSql_editor.py" line="6387"/>
-        <location filename="../MSql_editor.py" line="6356"/>
+        <location filename="../MSql_editor.py" line="6408"/>
+        <location filename="../MSql_editor.py" line="6379"/>
+        <location filename="../MSql_editor.py" line="6348"/>
         <source>Move to the beginnig?</source>
         <translation>Vuoi andare all&apos;inizio del file?</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="6467"/>
+        <location filename="../MSql_editor.py" line="6459"/>
         <source>Insert a valid number!</source>
         <translation>Inserisci un numero valido!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="6569"/>
+        <location filename="../MSql_editor.py" line="6561"/>
         <source>Please select a text with SQL statement!</source>
         <translation>Seleziona un testo che contiene un&apos;istruzione di SQL valida!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="6944"/>
+        <location filename="../MSql_editor.py" line="6936"/>
         <source>End of file! Move to beginning!</source>
         <translation>Fine del file! La ricerca riparte dall&apos;inizio!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="7113"/>
+        <location filename="../MSql_editor.py" line="7105"/>
         <source>Unrecognized type</source>
         <translation>Tipo non riconosciuto</translation>
     </message>
@@ -1589,12 +1590,12 @@ Vuoi installarla?</translation>
 <context>
     <name>Open</name>
     <message>
-        <location filename="../MSql_editor.py" line="1244"/>
+        <location filename="../MSql_editor.py" line="1248"/>
         <source>This file is already open!</source>
         <translation>Questo file è già aperto!</translation>
     </message>
     <message>
-        <location filename="../MSql_editor.py" line="1263"/>
+        <location filename="../MSql_editor.py" line="1267"/>
         <source>Error to opened the file:</source>
         <translation>Errore nell&apos;aprire il file:</translation>
     </message>
@@ -1846,16 +1847,132 @@ Vuoi installarla?</translation>
     </message>
 </context>
 <context>
-    <name>diffviewer</name>
+    <name>diff_viewer</name>
     <message>
-        <location filename="../diff_viewer.py" line="128"/>
+        <location filename="../diff_viewer.py" line="57"/>
+        <source>Title 1</source>
+        <translation>Titolo 1</translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="59"/>
+        <source>Title 2</source>
+        <translation>Titolo 2</translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="109"/>
         <source>Previous Difference</source>
         <translation>Differenza precedente</translation>
     </message>
     <message>
-        <location filename="../diff_viewer.py" line="130"/>
+        <location filename="../diff_viewer.py" line="117"/>
         <source>Next Difference</source>
         <translation>Differenza successiva</translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="129"/>
+        <source>Only differences</source>
+        <translation>Solo differenze</translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="138"/>
+        <source>Adjacent lines:</source>
+        <translation>Numero righe adiacenti la differnza:</translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="145"/>
+        <source>lines</source>
+        <translation>righe</translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="147"/>
+        <source>Number of identical lines to keep visible before and after each difference</source>
+        <translation>Numero di righe identiche da tenere prima e dopo ogni differenza</translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="158"/>
+        <source>Find:</source>
+        <translation>Trova:</translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="179"/>
+        <source>Previous match (Shift+Enter)</source>
+        <translation>Differenza precedente (Shift+Enter)</translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="188"/>
+        <source>Next match (Enter)</source>
+        <translation>Differenza successiva (Enter)</translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="194"/>
+        <source>Aa</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="196"/>
+        <source>Match case</source>
+        <translation>Attiva ricerca &quot;case sensitive&quot;</translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="202"/>
+        <source>Word</source>
+        <translation>Parola</translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="204"/>
+        <source>Whole word only</source>
+        <translation>Attiva ricerca per intera parola</translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="336"/>
+        <source>0 matches</source>
+        <translation>nessuna differenza</translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="365"/>
+        <source>L</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="367"/>
+        <source>R</source>
+        <translation></translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="650"/>
+        <source>⋯ 1 identical line hidden ⋯</source>
+        <translation>⋯ 1 linea identica nascosta ⋯</translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="652"/>
+        <source>⋯ %d identical lines hidden ⋯</source>
+        <translation>⋯ %d linee identiche nascoste ⋯</translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="666"/>
+        <source>Texts are identical</source>
+        <translation>I testi risultano identici</translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="670"/>
+        <source>%d differences found</source>
+        <translation>%d differenze trovate</translation>
+    </message>
+    <message>
+        <location filename="../diff_viewer.py" line="674"/>
+        <source>Difference %d of %d</source>
+        <translation>Differenza n. %d di %d</translation>
+    </message>
+</context>
+<context>
+    <name>diffviewer</name>
+    <message>
+        <source>Previous Difference</source>
+        <translation type="vanished">Differenza precedente</translation>
+    </message>
+    <message>
+        <source>Next Difference</source>
+        <translation type="vanished">Differenza successiva</translation>
     </message>
 </context>
 <context>

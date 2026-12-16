@@ -362,7 +362,9 @@ class MSql_win1_class(QMainWindow, Ui_MSql_win1):
         self.slot_end_of_file()
         self.actionAutoColumnResize.setChecked(o_global_preferences.auto_column_resize)        
         self.actionAuto_clear_output.setChecked(o_global_preferences.auto_clear_output)        
-        
+        # Per esecuzione del codice del solo testo in cui è posizionato il cursore, ho i seguenti shortcut 
+        self.actionExecute_current.setShortcuts([QKeySequence("Ctrl+Return"),QKeySequence("Ctrl+Enter"),QKeySequence("F10")])
+        self.actionExecute_current.setText(f"{self.actionExecute_current.text().split('\t')[0]}\tCtrl+Invio, F10")        
         ###
         # Imposto var con la geometria della window principale
         ###
@@ -879,9 +881,11 @@ class MSql_win1_class(QMainWindow, Ui_MSql_win1):
                 v_ok = o_MSql_win2.slot_esegui(False)                
                 if v_ok == 'ko':
                     message_error(QCoreApplication.translate('MSql_win1','Script stopped for error!'))
-            # Esecuzione della singola istruzione sql
+            # Esecuzione della porzione currentemente selezionata
             elif p_slot.objectName() == 'actionExecute_current':                 
-                message_info(QCoreApplication.translate('MSql_win1','Position yourself on the instruction you want to execute and press CTRL+Enter'))                                
+                v_ok = o_MSql_win2.slot_ctrl_invio()                
+                if v_ok == 'ko':
+                    message_error(QCoreApplication.translate('MSql_win1','Script stopped for error!'))
             # Esecuzione dell'sql in modalità piano di esecuzione
             elif p_slot.objectName() == 'actionExplain_Plan':                
                 v_ok = o_MSql_win2.slot_esegui(True)
@@ -2638,7 +2642,7 @@ class MSql_win1_class(QMainWindow, Ui_MSql_win1):
         # se trovato corrispondenze, mi posiziono sulla prima
         if v_1a_posizione is not None:
             self.db_oggetto_tree.scrollTo(v_1a_posizione)                                                                                   
-
+    
     def slot_db_oggetto_tree_expand(self, p_model):
         """
             Evento che si scatena quando viene selezionato un elemento sull'albero dell'object viever
@@ -3401,15 +3405,21 @@ class My_MSql_Lexer(QsciLexerSQL):
         # Recupero le parole predefinite fornite da QsciLexerSQL per questo specifico indice
         keywords = QsciLexerSQL.keywords(self, index) or ''        
         
-        # Rimuovo PROCEDURE, FUNCTION e CREATE dall'index 1 (Keyword primarie)
+        # Dall'indice 1
         if index == 1:            
+            # rimuovo PROCEDURE, FUNCTION, CREATE 
             for parola_da_rimuovere in ["procedure", "function", "create"]:
                 keywords = keywords.replace(parola_da_rimuovere, "")
-            return keywords
+            # aggiungo parole mancanti perché il lexer è molto vecchio e privo delle parole usato da oracle
+            return keywords + " sysdate trunc to_date last_day to_char coalesce count sum decode max min number varchar2 loop elsif rownum rowid continue substr instr ltrim rtrim lpad rpad replace between recursive temporary cascade pragma autonomous_transaction editionable package body"
 
-        # Isolo PROCEDURE, FUNCTION e CREATE nell'index 2 (Keyword secondarie). Sopra nella init ci sarà personalizzazione del colore e del font per questo index KeywordSet5
+        # Dall'indice 4 rimuovo la EXIT che invece metterò nel 5 in modo sia più evidente!
+        if index == 4:
+            return keywords.replace("exit", "")
+
+        # Inserisco PROCEDURE, FUNCTION, CREATE e EXIT nell'index 5 (Keyword secondarie). Sopra nella init ci sarà personalizzazione del colore e del font per questo index KeywordSet5
         if index == 5:
-            return "procedure function create"
+            return "procedure function create exit"
 
         # DOPPIO CLICK --> evidenzia tutte le parole uguali presenti nel testo (questo è l'index 6)
         if index == 6:            
@@ -3719,51 +3729,10 @@ class MSql_win2_class(QMainWindow, Ui_MSql_win2):
             if event.modifiers() == Qt.KeyboardModifier.ControlModifier and event.key() == Qt.Key.Key_K:                                
                 self.slot_ctrl_k()
                 return True
-            # premuta combinazione CTRL+Invio e CTRL+Enter (esecuzione dell'istruzine corrente)
-            if event.modifiers() & Qt.KeyboardModifier.ControlModifier and (event.key() == Qt.Key.Key_Enter or event.key() == Qt.Key.Key_Return):                
-                self.slot_ctrl_invio()
-                return True
-            # # premuta combinazione CTRL+Freccia destra o CTRL+Freccia sinistra (salto logico basato sugli spazi bianchi)
-            # if (event.modifiers() & Qt.KeyboardModifier.ControlModifier) and not (event.modifiers() & Qt.KeyboardModifier.ShiftModifier):
-            #     if event.key() == Qt.Key.Key_Right or event.key() == Qt.Key.Key_Left:                    
-            #         current_pos = self.e_sql.SendScintilla(QsciScintilla.SCI_GETCURRENTPOS)
-            #         text_length = self.e_sql.SendScintilla(QsciScintilla.SCI_GETLENGTH)                                        
-            #         new_pos = current_pos                                        
-            #         if event.key() == Qt.Key.Key_Right:
-            #             found_space = False
-            #             for i in range(current_pos, text_length):
-            #                 # Chiediamo a Scintilla il codice ASCII/UTF-8 del singolo carattere alla posizione i
-            #                 char_code = self.e_sql.SendScintilla(QsciScintilla.SCI_GETCHARAT, i)
-            #                 # 32=spazio, 9=tab, 10=line feed (\n), 13=carriage return (\r)
-            #                 if char_code in (32, 9, 10, 13):
-            #                     found_space = True
-            #                 elif found_space:
-            #                     new_pos = i
-            #                     break
-            #             else:
-            #                 new_pos = text_length
-            #         else:
-            #             found_word = False
-            #             for i in range(current_pos - 1, -1, -1):
-            #                 char_code = self.e_sql.SendScintilla(QsciScintilla.SCI_GETCHARAT, i)
-            #                 if char_code not in (32, 9, 10, 13):
-            #                     found_word = True
-            #                 elif found_word:
-            #                     new_pos = i + 1
-            #                     break
-            #             else:
-            #                 new_pos = 0
-
-            #         if new_pos == current_pos:
-            #             if event.key() == Qt.Key.Key_Right:
-            #                 new_pos = min(current_pos + 1, text_length)
-            #             else:
-            #                 new_pos = max(current_pos - 1, 0)                                            
-            #         self.e_sql.SendScintilla(QsciScintilla.SCI_SETCURRENTPOS, new_pos)
-            #         self.e_sql.SendScintilla(QsciScintilla.SCI_SETANCHOR, new_pos)
-            #         self.e_sql.SendScintilla(QsciScintilla.SCI_CHOOSECARETX)
-            #         self.e_sql.SendScintilla(QsciScintilla.SCI_SCROLLCARET)                    
-            #         return True
+            # premuta combinazione CTRL+Invio e CTRL+Enter (esecuzione dell'istruzione corrente)
+            # if event.modifiers() & Qt.KeyboardModifier.ControlModifier and (event.key() == Qt.Key.Key_Enter or event.key() == Qt.Key.Key_Return):                
+            #    self.slot_ctrl_invio()
+            #    return True
             # tasto Insert premuto da parte dell'utente --> cambio la label sulla statusbar
             if event.key() == Qt.Key.Key_Insert:
                 if self.v_overwrite_enabled:
@@ -5879,26 +5848,30 @@ class MSql_win2_class(QMainWindow, Ui_MSql_win2):
                 v_campo = v_model.data(v_index)                                                
                 # Siamo di fronte ad una cella numerica
                 if self.tipi_intestazioni[colonna][1] in (oracledb.NUMBER, oracledb.DB_TYPE_LONG):
-                    # 1. Recupera il numero di decimali (es. 0, 2, 4)
+                    # recupera il numero di decimali (es. 0, 2, 4)
                     num_decimali = self.tipi_intestazioni[colonna][5]                
-                    # 2. Gestisci i casi in cui i decimali siano None o non definiti
+                    # gestisci i casi in cui i decimali siano None o non definiti
                     if num_decimali is None:
                         num_decimali = 0                         
-                    # 3. Costruisci la stringa di formato dinamicamente
+                    # costruisci la stringa di formato dinamicamente
                     if num_decimali > 0:
                         # Se num_decimali è 2, genera: '#,##0.' + '00' -> '#,##0.00'
                         stringa_formato = '#,##0.' + ('0' * num_decimali)
+                    # questo caso capita quando colonna calcolata --> si lasciano tutti i decimali
                     else:
                         # Se non ci sono decimali, mostra solo il numero intero con separatore migliaia
-                        stringa_formato = '#,##0'                        
-                    # 4. Crea il formato e scrivi nella cella assicurandoti che v_campo sia un numero (float o int)
+                        #stringa_formato = '#,##0'                        
+                        stringa_formato = ''                    
+                    # crea il formato e scrivi nella cella assicurandoti che v_campo sia un numero (float o int)
                     formato_dinamico = workbook.add_format({'num_format': stringa_formato})                    
-                    # Converti il valore per evitare che Excel lo veda come testo se arriva come stringa                                        
+                    # scrittura del campo numerico valorizzato
                     if v_campo is not None and v_campo != '':
                         valore_numerico = float(str(v_campo).strip().replace(',', '.')) 
+                        worksheet.write(riga + 1, colonna, valore_numerico, formato_dinamico)
+                    # scrittura di un campo numerico vuoto se non valorizzato
                     else:
-                        valore_numerico = 0
-                    worksheet.write(riga + 1, colonna, valore_numerico, formato_dinamico)
+                        worksheet.write_blank(riga + 1, colonna, None, formato_dinamico)
+                    
                 # Siamo di fronte ad una cella di tipo data
                 elif self.tipi_intestazioni[colonna][1] == oracledb.DATETIME:                    
                     # 1. Definisci il formato visivo che avrà la cella in Excel
@@ -6140,6 +6113,8 @@ class MSql_win2_class(QMainWindow, Ui_MSql_win2):
                     return 'Cancel'
                 else:
                     self.v_testo_modificato = False
+                    # aggiorno elenco dei file recenti
+                    self.link_to_MSql_win1_class.aggiorna_elenco_file_recenti(v_nome_file)                    
                     return 'Yes'
             else:                      
                 v_ok, v_nome_file, self.v_timestamp_ultima_modifica = salvataggio_editor(o_global_preferences, v_global_work_dir, False, self.objectName(), self.e_sql.text(), self.setting_utf8, self.v_timestamp_ultima_modifica)                          
@@ -6147,6 +6122,8 @@ class MSql_win2_class(QMainWindow, Ui_MSql_win2):
                     return 'Cancel'
                 else:
                     self.v_testo_modificato = False
+                    # aggiorno elenco dei file recenti
+                    self.link_to_MSql_win1_class.aggiorna_elenco_file_recenti(v_nome_file)                    
                     return 'Yes'
         # utente chiede di non salvare
         else:

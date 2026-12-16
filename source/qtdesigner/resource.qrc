@@ -1,5 +1,6 @@
 <RCC>
   <qresource prefix="icons">
+    <file>icons/code.png</file>
     <file>icons/center.png</file>
     <file>icons/where.png</file>
     <file>icons/json.png</file>

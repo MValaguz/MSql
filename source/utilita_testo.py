@@ -315,101 +315,6 @@ def da_qt_a_formato_data_oracle(p_formato):
 
     return p_formato
 
-def extract_sql_under_cursor(p_testo: str, p_cursor_pos: int):
-    """
-    ATTENZIONE! Funzione che verrà sostituita da extract_section_under_cursor, quindi obsoleta
-
-    Estrae l'istruzione SQL sotto p_cursor_pos in p_testo,
-    considerando come separatori i caratteri ';' e '/' ma trattando '/'
-    come terminatore solo se, tolti spazi/tab, è l’unico carattere
-    sulla riga. Ignora i separatori dentro commenti block (/*...*/) o
-    single-line (--...).
-
-    Ritorna (statement, start_idx, end_idx).
-    """
-    text = p_testo
-    n = len(text)
-
-    # 1) Clamp del cursore
-    if p_cursor_pos > n:
-        p_cursor_pos = n
-    if p_cursor_pos < 0:
-        p_cursor_pos = 0
-
-    # 2) Se sotto il cursore ci sono spazi o OOB, scendo a sinistra
-    pos = p_cursor_pos
-    if pos == n or text[pos].isspace():
-        i = n - 1 if pos == n else pos
-        while i >= 0 and text[i].isspace():
-            i -= 1
-        if i < 0:
-            return "", 0, 0
-        pos = i
-
-    # 3) Costruisco maschera commenti block e single-line
-    comment_mask = [False] * n
-    i = 0
-    while i < n:
-        if i + 1 < n and text[i:i+2] == '/*':
-            j = text.find('*/', i+2)
-            end_c = (j + 2) if j != -1 else n
-            for k in range(i, end_c):
-                comment_mask[k] = True
-            i = end_c
-        elif i + 1 < n and text[i:i+2] == '--':
-            j = text.find('\n', i+2)
-            end_c = j if j != -1 else n
-            for k in range(i, end_c):
-                comment_mask[k] = True
-            i = end_c
-        else:
-            i += 1
-
-    # Helper: '/' è reale solo se, tolti whitespace, è l'unico char sulla riga
-    def is_real_slash(idx: int) -> bool:
-        line_start = text.rfind('\n', 0, idx) + 1
-        line_end = text.find('\n', idx)
-        if line_end == -1:
-            line_end = n
-        return text[line_start:line_end].strip() == '/'
-
-    # 4) Trovo inizio istruzione (scan backwards)
-    start = pos
-    # se siamo su delimitatore reale, skip
-    c0 = text[start]
-    if not comment_mask[start] and (c0 == ';' or (c0 == '/' and is_real_slash(start))):
-        start -= 1
-
-    while start > 0:
-        c = text[start-1]
-        if not comment_mask[start-1] and (c == ';' or (c == '/' and is_real_slash(start-1))):
-            break
-        start -= 1
-
-    # 5) Trovo fine istruzione (scan forwards)
-    end = pos + 1
-    while end < n:
-        c = text[end]
-        if not comment_mask[end] and (c == ';' or (c == '/' and is_real_slash(end))):
-            break
-        end += 1
-
-    # 6) Estraggo e trimmo bordi
-    raw = text[start:end]
-    trim_chars = {' ', '\t', '\r', '\n', ';', '/'}
-    left = 0
-    while left < len(raw) and raw[left] in trim_chars:
-        left += 1
-    right = len(raw)
-    while right > left and raw[right-1] in trim_chars:
-        right -= 1
-
-    statement = raw[left:right]
-    final_start = start + left
-    final_end = start + right
-
-    return statement, final_start, final_end
-
 def commenta_una_procedura_funzione(p_testo, p_autore):
     """
        Riceve in input una porzione di testo che contiene intestazione di procedura-funzione PL-SQL; ne esplora il 
@@ -607,135 +512,98 @@ def extract_connect_info_from_string(connect_string):
 
     return {}
 
-def extract_section_under_cursor(text: str, cursor_pos: int):
-    # Funzione creata da ChatGPT con le seguenti direttive
-    # ho un testo che è diviso in sezioni logiche
-    # un primo modo per identificare il termine di una sezione logica è il carattere "punto e virgola" che può trovarsi in qualsiasi posizione del testo
-    # un secondo modo per identificare il termine di una sezione è una riga isolata dove è presente solo il carattere slash (ignorare spazi o/o tab)
-    # un terzo modo per identificare il termine di una sezione è che ci sia una riga vuota (ignorare spazi e/o tab) prima e dopo la sezione stessa
-    # ora vorrei creare una funzione python che ricevendo in ingresso il testo (che può essere formattato avendo come carattere di fine riga sia LF che CRLF)
-    # e un altro parametro di input che indica il carattere su cui è posizionato il cursore, restituisca la sezione di testo.
-    # La funzione, partendo dalla posizione del cursore, vada indietro sul testo a cercare un inizio di sezione e poi vada avanti, rispetto al cursore, cercando una fine di sezione.
-    # Quindi restituisca due parametri che indicano la posizione di inizio e fine sezione
-    # Attenzione! Se una sezione viene in qualche modo identificata tramite slash (ad inizio e fine testo se non c'è, è come se ci fosse),
-    # allora questa sezione ha la priorità sul cercare una seconda sezione con punto "punto e virgola" (ad inizio e fine testo se non c'è, è come se ci fosse),.
-    # Lo stesso nel caso di cerchi la terza sezione, solo a fronte del fatto che non trovato nulla con i due metodi precedenti
-    # la funzione si deve chiamare extract_section_under_cursor
+def extract_section_under_cursor(text: str, cursor_pos: int) -> tuple[int, int]:
     """
-    Identifica la sezione logica che contiene il cursore.
-    Priorità:
-      1) blocchi delimitati da una riga contenente solo '/'
-      2) blocchi delimitati da ';'
-      3) blocchi delimitati da righe vuote
-    Restituisce: (start, end) come indici sul testo originale.
+       Estrae l'istruzione SQL o il blocco PL/SQL sotto il cursore (stile Ctrl+Invio).
+       Ignora ';', '/', parole chiave ed 'END;' dentro commenti (--, /* */) e stringhe ('...', q'[...]').
+
+       Istruzioni date a AI:                        
+            un primo modo per identificare il termine di una sezione è una riga isolata dove è presente solo il carattere slash (ignorare spazi o/o tab)
+            un secondo modo per identificare il termine di una sezione logica è il carattere "punto e virgola" che può trovarsi in qualsiasi posizione del testo
+            ora vorrei creare una funzione python che ricevendo in ingresso il testo (che può essere formattato avendo come carattere di fine riga sia LF che CRLF)
+            e un altro parametro di input che indica il carattere su cui è posizionato il cursore, restituisca la sezione di testo.
+            La funzione, partendo dalla posizione del cursore, vada indietro sul testo a cercare un inizio di sezione e poi vada avanti, rispetto al cursore, cercando una fine di sezione.
+            Quindi restituisca due parametri che indicano la posizione di inizio e fine sezione
+            Attenzione! Se una sezione viene in qualche modo identificata tramite slash (ad inizio e fine testo se non c'è, è come se ci fosse),
+            allora questa sezione ha la priorità sul cercare una seconda sezione con punto "punto e virgola" (ad inizio e fine testo se non c'è, è come se ci fosse),.
+            Lo stesso nel caso di cerchi la terza sezione, solo a fronte del fatto che non trovato nulla con i due metodi precedenti
+            la funzione si deve chiamare extract_section_under_cursor
     """
-
-    # --- Normalizzazione posizione cursore ---
-    cursor_pos = max(0, min(cursor_pos, len(text)))
-
-    # --- Parser delle righe con riconoscimento CR, LF, CRLF ---
-    lines: List[Dict] = []
-    i = 0
-    n = len(text)
-
-    while i < n:
-        line_start = i
-        while i < n and text[i] not in ('\r', '\n'):
-            i += 1
-
-        line_text = text[line_start:i]
-
-        if i < n and text[i] == '\r':
-            if i + 1 < n and text[i + 1] == '\n':
-                brk_len = 2   # CRLF
-            else:
-                brk_len = 1   # CR
-        elif i < n and text[i] == '\n':
-            brk_len = 1       # LF
-        else:
-            brk_len = 0
-
-        line_end = i + brk_len
-
-        lines.append({
-            "text": line_text,
-            "start": line_start,
-            "end": line_end,
-            "line_only_end": line_start + len(line_text)
-        })
-
-        i = line_end
-
-    if not lines:
+    if not text:
         return 0, 0
 
-    # --- Trovo la riga del cursore ---
-    cursor_line_idx = len(lines) - 1
-    for idx, ln in enumerate(lines):
-        if ln['start'] <= cursor_pos <= ln['end']:
-            cursor_line_idx = idx
+    token_re = re.compile(
+        r"""
+        --[^\r\n]*                           | # 1. Commento singola riga
+        /\*[\s\S]*?\*/                       | # 2. Commento multiriga
+        [qQ]'(?:                               # 3. Q-quoting Oracle
+            \[[\s\S]*?\]' | \{[\s\S]*?\}' |
+            \([\s\S]*?\)' | <[\s\S]*?>'   |
+            ([^\s\[\{\(<])[\s\S]*?\1'
+        )                                    |
+        '(?:''|[^'])*'                       | # 4. Stringa standard '...'
+        (?P<SLASH>^[ \t]*/[ \t]*(?:\r?\n|\r|$)) | # 5. Riga isolata '/'
+        (?P<SEMI>;)                            # 6. Punto e virgola reale
+        """,
+        re.MULTILINE | re.VERBOSE
+    )
+    plsql_hdr_re = re.compile(
+        r'(?i)\b(DECLARE|BEGIN|CREATE\s+(?:OR\s+REPLACE\s+)?(?:PROCEDURE|FUNCTION|PACKAGE|TRIGGER|TYPE))\b'
+    )
+    plsql_end_re = re.compile(r'(?i)\bEND\s*;')
+
+    n = len(text)
+    cursor_pos = max(0, min(cursor_pos, n))
+
+    # 1. Maschera commenti/stringhe con spazi e raccoglie '/' e ';' reali
+    clean_chars = list(text)
+    slashes: list[tuple[int, int]] = []
+    semis: list[int] = []
+
+    for m in token_re.finditer(text):
+        start, end = m.span()
+        if m.lastgroup == 'SLASH':
+            slashes.append((start, end))
+        elif m.lastgroup == 'SEMI':
+            semis.append(start)
+        else:
+            for idx in range(start, end):
+                if text[idx] not in ('\r', '\n'):
+                    clean_chars[idx] = ' '
+
+    clean_text = "".join(clean_chars)
+
+    # 2. Se il cursore è proprio sulla riga '/', arretra al blocco precedente
+    for s_start, s_end in slashes:
+        if s_start <= cursor_pos <= s_end and cursor_pos > 0:
+            cursor_pos = s_start - 1
             break
 
-    # ------------------------------------------------------
-    # 1) SLASH '/'
-    # ------------------------------------------------------
-    def is_slash_line(s: str) -> bool:
-        return s.strip() == "/"
+    # 3. Confini degli '/' attorno al cursore
+    prev_slash = max((s_end for _, s_end in slashes if s_end <= cursor_pos), default=0)
+    next_slash = min((s_start for s_start, _ in slashes if s_start > cursor_pos), default=n)
 
-    slash_indices = [i for i, ln in enumerate(lines) if is_slash_line(ln['text'])]
+    # 4. Verifica se siamo in un blocco PL/SQL
+    hdr = plsql_hdr_re.search(clean_text[prev_slash:cursor_pos + 1])
+    if hdr:
+        hdr_pos = prev_slash + hdr.start()
+        start_abs = max((s + 1 for s in semis if prev_slash <= s < hdr_pos), default=prev_slash)
 
-    has_prev_slash = any(i < cursor_line_idx for i in slash_indices)
-    has_next_slash = any(i > cursor_line_idx for i in slash_indices)
+        if next_slash < n:
+            return start_abs, next_slash
 
-    if has_prev_slash or has_next_slash:
-        prev_slash = None
-        for i in range(cursor_line_idx, -1, -1):
-            if i in slash_indices:
-                prev_slash = i
-                break
-        start = lines[prev_slash]['end'] if prev_slash is not None else 0
+        ends = list(plsql_end_re.finditer(clean_text[start_abs:next_slash]))
+        return start_abs, (start_abs + ends[-1].end() if ends else next_slash)
 
-        next_slash = None
-        for i in range(cursor_line_idx + 1, len(lines)):
-            if i in slash_indices:
-                next_slash = i
-                break
-        end = lines[next_slash]['start'] if next_slash is not None else len(text)
+    # 5. Istruzione SQL singola delimitata da ';'
+    # Se il cursore è subito dopo un ';' (es. "SELECT 1;|"), include quel ';' nella selezione
+    if cursor_pos > 0 and (cursor_pos - 1) in semis:
+        cursor_pos -= 1
 
-        return start, end  # priorità massima
+    start_abs = max((s + 1 for s in semis if prev_slash <= s < cursor_pos), default=prev_slash)
+    end_abs = min((s for s in semis if cursor_pos <= s < next_slash), default=next_slash)
 
-    # ------------------------------------------------------
-    # 2) PUNTO E VIRGOLA
-    # ------------------------------------------------------
-    last_semicolon = text.rfind(";", 0, cursor_pos)
-    next_semicolon = text.find(";", cursor_pos)
-
-    if last_semicolon != -1 or next_semicolon != -1:
-        sem_start = last_semicolon + 1 if last_semicolon != -1 else 0
-        sem_end = next_semicolon if next_semicolon != -1 else len(text)
-
-        if sem_start <= cursor_pos <= sem_end:
-            return sem_start, sem_end
-
-    # ------------------------------------------------------
-    # 3) RIGHE VUOTE (fallback) - logica definitiva
-    # ------------------------------------------------------
-    def is_empty_line(s: str) -> bool:
-        return s.strip() == ""
-
-    # --- Inizio della sezione ---
-    start_idx = cursor_line_idx
-    while start_idx > 0 and not is_empty_line(lines[start_idx - 1]['text']) and not is_slash_line(lines[start_idx - 1]['text']):
-        start_idx -= 1
-    start = lines[start_idx]['start']
-
-    # --- Fine della sezione ---
-    end_idx = cursor_line_idx
-    while end_idx < len(lines) - 1 and not is_empty_line(lines[end_idx + 1]['text']) and not is_slash_line(lines[end_idx + 1]['text']):
-        end_idx += 1
-    end = lines[end_idx]['end']
-
-    return start, end
+    return start_abs, end_abs
 
 def trasforma_testo_in_elenco_formattato(testo_input: str, max_lunghezza: int = 80, eol: str = "\n", numerato: bool = False) -> str:
     """

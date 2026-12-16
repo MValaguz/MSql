@@ -63,8 +63,8 @@ class MyCustomQsciScintilla(QsciScintilla):
         """
         selected_text = self.selectedText()            
         self.clear_selection_highlights()
-        # la funzione isidentifier non riconosce i numeri!
-        if selected_text.isidentifier():                            
+        # Riconosce identificatori (lettere, numeri, _) oppure numeri (interi o decimali)
+        if re.fullmatch(r'[A-Za-z0-9_]+|\d+(?:\.\d+)?', selected_text):        
             self._highlight_selected_text(selected_text,case_sensitive=False,regular_expression=True)            
 
     def clear_selection_highlights(self):

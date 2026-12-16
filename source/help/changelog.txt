@@ -1,6 +1,7 @@
 -------------
 MSql TODO!!!
 -------------
+
 Da Diego B.
 	Mentre cercavo una stringa in un package, mi sono accorto che la funzionalità "Find all" mi localizzava correttamente la stringa, ma mi visualizzava erroneamente la funzione/procedura nella quale era contenuta.
 	Esempio:
@@ -17,6 +18,29 @@ Da Diego B.
 ---------------
 MSql Changelog!
 ---------------
+
+Versione del 14/12/2026
+OK! Nuova versione migliorata del tool che visualizza le differenze tra due file
+
+Versione del 3/11/2026
+OK! Rivisti i tasti funzione come segue:
+    - Tolta secuzione pianificatore tramite F9
+    - F9 diventato il vecchio F10 quindi l'attivazione della modifica dei dati di tabella
+    - F10 affianca il CTRL-Invio
+
+OK! nell'object viewer inserito bottone rapido per caricare le ddl dell'oggetto correntemente visualizzato
+
+Versione del 26/11/2026
+OK! facendo doppio click su un numero non evidenziava le varie ricorrenze presenti nel testo; da notare che se il numero ha decimali, la ricerca si fermerà alla virgola o al punto 
+OK! Marco T. ha evidenziato che la parola chiave BETWEEN non viene evidenziata; corretto e aggiunte anche le parole ELSIF SUBSTR RTRIM LTRIM e altre e fatto in modo che la parola EXIT invece venga sottolienata così sia ancora più evidente.
+
+Versione del 20/11/2026
+OK! Rivisto nuovamente il funzionamento del CTRL+INVIO; tolta la gestione di ricerca istruzione senza delimitatori! Ora quando si preme CTRL+INVIO ricerca per primo un blocco tra "/", poi un blocco tra ";"
+    Il comando è in grado di riconoscere ed eseguire blocchi di codice DECLARE-BEGIN-END; in questo si allinea al funzionamento di SQL-Tools
+OK! Bug segnalato da Marco V.: Ho un file aperto; ne creo uno nuovo partendo da zero; lo chiudo con la X e alla domanda se voglio salvare rispondo si; quindi il file viene salvato e chiusa la window ma non viene inserito nell'elenco dei file recenti.
+
+Versione del 19/11/2026
+OK! Segnalato da Marco T. In esportazione excel se presente colonna numerica ma calcolata (cioè non di tabella), viene formattata libera
 
 Versione del 17/11/2026
 OK! Durante installazione viene riportata la licenza del programma
@@ -48,7 +72,7 @@ KO! Se apro nell'object viewer SM_SMYIOT_PKG, nella prima funzione non riesce a 
 
 Versione del 24/08/2026
 - Da Diego B. Copio una parola, poi eseguo una selezione rettangolare di riga singola e faccio ctrl+v non mi svolge la copia di multipla
-- Il concetto di posizionamento nell'editor con calcolo lunghezza carattere da 2byte lato Scintilla va provato a fare anche per quando c'è errore nel comando SQL o PL-SQL che deve adottare lo stesso meccanismo usato per CTRL+Invio
+- Il concetto di posizionamento nell'editor con calcolo lunghezza carattere da 2byte lato Scintilla va provato a fare anche per quando c'è errore nel comando SQL o PL-SQL che deve adottare lo stesso meccanismo usato per CTRL+INVIO
   In data 24/08/2026 rivista questa parte ma senza il concetto applicato per CTRL+INVIO perché qui il posizionamento è su riga e colonna!
 
 Versione del 11/08/2026
@@ -105,7 +129,7 @@ OK! Segnalazioni di Diego:
 	   Se la tabella (o vista nel mio esempio) non è nello schema Smile ma ci abbiamo accesso perchè PUBLIC ha il grant (es. vista SMY_USERS).
 
 Versione del 13/04/2026
-OK! Marco T. ha indicato nuovo caso per malfunzionamento di CTRL+Invio; l'istruzione indicata aveva al suo interno il carattere nascosto '\xa0' e anche caratteri accentati.
+OK! Marco T. ha indicato nuovo caso per malfunzionamento di CTRL+INVIO; l'istruzione indicata aveva al suo interno il carattere nascosto '\xa0' e anche caratteri accentati.
     Dopo diversi test scoperto che i caratteri accentati come ad esempio "è" in python hanno una dimensione diversa rispetto a Scintilla!
     A questo punto fatto in modo che i puntatori di selezione di inizio e fine istruzione siano convertiti da Python a Scintilla e inoltre fatto in modo che l'istruzione trovata venga ripulita 
 		anche dal carattere finale "punto e virgola" che era un altro problema dato dall'istruzione indicata da Marco T.
@@ -262,7 +286,7 @@ OK! Quando si creava un trigger,  MSql non si accorgeva se c'erano errori al suo
 		riportato sia sulla lista errori che sul posizionamento.
 
 Versione del 15/10/2025
-OK! segnalato da Diego...istruzione update zxxxx set campo='minuscolo' --> facendo ctrl+invio in realtà aggiorna in maiuscolo!
+OK! segnalato da Diego...istruzione update zxxxx set campo='minuscolo' --> facendo CTRL+INVIO in realtà aggiorna in maiuscolo!
 OK! nella creazione di un trigger che conteneva errore non mi ha dato errore!
 OK! inserito bottone di refresh sulla dock file system e fatto in modo che all'avvio non venga aperta e quindi non venga nemmeno caricata...perché cmq ci mette del tempo!
 OK! fare debug per il crash che avviene quando faccio la selezione rettangolare con copia-incolla!!! Il problema è stato riscontrato nel fatto che sull'editor
@@ -285,7 +309,7 @@ OK! inserita la gestione della direttiva CONNECT
 		connect username/password@tns_alias
 		-- sintassi da usare nel caso ci si voglia collegare come proxy				
 		connect proxy_user[destination_user]/proxy_password@tns_alias
-OK!  Il comando Ctrl+invio è ancora insoddisfacente...	
+OK!  Il comando CTRL+INVIO è ancora insoddisfacente...	
      Attenzione! con Diego abbiamo visto istruzione begin dbms_output.put_line('ciao'); end; e non funziona nel senso che la interpreta come una select
 	   sarebbe sufficiente che venga cercata la parola begin...se la trova esegue come codice
 
@@ -306,7 +330,7 @@ OK! inserito nel setup il font "Fira code"...una volta installato MSql è suffic
 
 Versione del 05/09/2025
 OK! se MSql è già in esecuzione e faccio doppio click su un file del desktop, fare in modo di aprire il nuovo file nel MSql che è già aperto;
-    usato il metodo SIM dove all'avvio MSql crea un "server" che di scambio dati con altra istanza di MSql
+    usato il metodo SIM dove all'avvio MSql crea un "server" che scambia dati con altra istanza di MSql
 
 Versione del 03/09/2025
 OK! Nuove funzioni aggiunte in "Gestione funzioni manipolazione testo" per la gestione di colonne-matrici
@@ -419,7 +443,7 @@ OK! creata nuova voce nel menu di help detta di "Changelog" dove si apre questo 
 
 Versione del 09/06/2025
 OK! opzione per animazione gif durante esecuzione comandi....dare possibilità di impostare un file....
-OK! Filippo ha segnalato problema esecuzione select con ctrl-invio e presente spazio dopo il ;
+OK! Filippo ha segnalato problema esecuzione select con CTRL+INVIO e presente spazio dopo il ;
 OK! Filippo ha segnalato che nel menu popup dei risultati, con il tema chiaro, i bottoni risultano tutti appiccicati
 
 Versione del 28/05/2025
@@ -429,7 +453,7 @@ OK! andrebbe migliorato il funzionamento del drag&drop tipo quando si prendono i
 OK! nella sezione dei risultati, inserire shift+rotella per scorrere a destra-sinistra in base a movimento rotella (indicato da Pietro!)	
 OK! quello dello shift-rotella andrebbe fatto anche nell'object viewer 
 OK! quello dello shift-rotella andrebbe fatto anche nell'editor 
-OK! CTRL-invio per eseguire istruzione separata da /
+OK! CTRL+INVIO per eseguire istruzione separata da /
 
 Versione del 21/05/2025
 OK! problema di link di tabella come ad esempio SELECT * FROM CP_DIPEN@PROD	-- se faccio F12 sulla tabella @prod non funziona!
@@ -537,9 +561,9 @@ OK! modificare il funzionamento della ricerca stringhe tramite CTRL-F
 OK! se faccio CTRL+INVIO e ho del testo selezionato, eseguo direttamente istruzione del testo selezionato; in questo modo uniformo il comportamento di chi normalmente usa questo comando....
 
 Versione del 30/01/2025
-OK! il CTRL-Invio va fatto anche con CTRL-Enter  
+OK! il CTRL+INVIO va fatto anche con CTRL-Enter  
 OK! inserire l'opzione "Disconnetti"
-OK! quando faccio CTRL-INVIO su istruzioni che non terminano con ; succede che non sempre riesce a selezionare ultima riga istruzione, anche se poi la esegue correttamente....
+OK! quando faccio CTRL+INVIO su istruzioni che non terminano con ; succede che non sempre riesce a selezionare ultima riga istruzione, anche se poi la esegue correttamente....
 OK! problema estrazione trigger dove l'alter trigger finale fa casino (risolto togliendo ultima riga che riportava ALTER TRIGGER che in effetti non serve)
 OK! nel package MW_KARDEX è stata dichiarata questa funzione
     FUNCTION CHECK_KARDEX_BLOCCATO_LISTA(P_AZIEN_CO 	IN VARCHAR2,
@@ -574,7 +598,7 @@ OK! completare il menu "Edit" inserendo anche gli altri shortcut (v. editor ExCo
 
 Versione del 16/01/2025
 OK! quanto faccio CTRL-K viene creata istruzione ma senza tener conto correttamente del cr-lf 
-OK! vedere se possibile inserire la modalità di esecuzione istruzione tramite il CTRL-INVIO dove viene eseguita solo l'istruzione dove è posizionato il cursore (in sqltools si chiama "Execute current")
+OK! vedere se possibile inserire la modalità di esecuzione istruzione tramite il CTRL+INVIO dove viene eseguita solo l'istruzione dove è posizionato il cursore (in sqltools si chiama "Execute current")
 OK! mini mappa: se clicco sulla mini mappa l'editor si deve spostare in quella posizione!
 OK! modificare il comportamento del tasto F4; se arrivati a fine testo, deve ripartire da capo
 
@@ -661,9 +685,9 @@ KO! -gestione split-view: in pratica posso avere due editor verticali....guardan
      Alla fine non sono riuscito a venirne a capo...ho provato creando due mdiArea che si passano le window...ma non sono riuscito a farla funzionare come si deve.
      Poi ho provato a creare uno splitter direttamente nella mdiarea ma per fare questo sembra che la base di partenza debba sempre essere una qmdiwindow e quindi significa che devo creare una window superiore che ingloba due 
      window sottostanti divise dallo splitter...ma esce una schifezza
-	 Alla fine ho scoperto che è una funzionalità che andrebbe attivata dentro qscintilla...solo che si chiama multi views ma che però sembra non essere disponibile nel porting di python cosi come altre funzionalità come:
-	   - differenza di testo			
-
+	   Alla fine ho scoperto che è una funzionalità che andrebbe attivata dentro qscintilla...solo che si chiama multi views ma che però sembra non essere disponibile nel porting di python cosi come altre funzionalità come: differenza di testo			
+		 Attenzione! Alla fine lo split-view è stato implementato perché era presente ma io non l'avevo capito; e stessa cosa per il tool di differenza tra due testi.
+		
 KO! -chatgpt; si è valutato di inserire chat con chatgpt o copilot ma è emerso che il nostro firewall blocca tutte le chiamate e quindi diventa un po' un casino fare sta cosa....ma sarebbe bello indicare a Gigi di aprirmi
      questa possibilità e poi valutare cosa si può fare sia a livello di chat che a livello che selezione del codice e poi lo do in pasto a chatgpt per un controllo-modifica
 	 Per fare queste prove meglio creare un ambiente virtuale Python in quanto le libreria openai "sporcano" i package
