@@ -832,10 +832,8 @@ class DiffViewer(QWidget):
             self.settings.setValue("geometry", self.saveGeometry())
         super().closeEvent(event)
 
-
 # Alias per retrocompatibilità con eventuali importazioni esistenti
-classDiffViewer = DiffViewer
-
+#classDiffViewer = DiffViewer
 
 # ----------------------------------------
 # TEST APPLICAZIONE

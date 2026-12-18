@@ -77,7 +77,7 @@ from query_designer import QueryDesigner
 # Libreria che permette, selezionata un'istruzione sql nell'editor di indentarla automaticamente
 from sql_formatter.core import format_sql
 # Visualizzatore delle differenze tra due testi
-from diff_viewer import classDiffViewer
+from diff_viewer import DiffViewer
 # Libreria per export in excel
 from xlsxwriter.workbook import Workbook
 
@@ -3024,14 +3024,14 @@ class MSql_win1_class(QMainWindow, Ui_MSql_win1):
         v_font = QFont(str(v_split[0]),int(v_split[1]))
         
         # apro il differ 
-        viewer = classDiffViewer(o_global_preferences.dark_theme,
-                                 o_global_preferences.tab_size,
-                                 o_global_preferences.remember_window_pos,
-                                 v_ultimo_editor.text(), 
-                                 v_penultimo_editor.text(), 
-                                 v_ultimo_titolo, 
-                                 v_penultimo_titolo,
-                                 v_font)                            
+        viewer = DiffViewer(o_global_preferences.dark_theme,
+                            o_global_preferences.tab_size,
+                            o_global_preferences.remember_window_pos,
+                            v_ultimo_editor.text(), 
+                            v_penultimo_editor.text(), 
+                            v_ultimo_titolo, 
+                            v_penultimo_titolo,
+                            v_font)                            
         viewer.setWindowTitle(QCoreApplication.translate('MSql_win1','Editor Compare'))
         viewer.setWindowIcon(QIcon("icons:MSql.ico"))        
         viewer.show()
